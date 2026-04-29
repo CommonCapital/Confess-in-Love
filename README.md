@@ -29,7 +29,7 @@ A beautiful, private, and ephemeral love confession platform. Write heartfelt me
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/confession.love.git
+git clone https://github.com/CommonCapital/Confess-in-Love.git
 cd confession.love
 ```
 
