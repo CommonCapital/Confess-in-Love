@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💌 Confession.love
 
-## Getting Started
+A beautiful, private, and ephemeral love confession platform. Write heartfelt messages, dress them in animated themes, and share them as private links.
 
-First, run the development server:
+![Confession Preview](https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1200&h=400)
+
+## ✨ Features
+
+- **Beautiful Themes**: Choose from 8 curated themes with Canvas-based particle effects (petals, stars, sparkles, etc.).
+- **Premium Typography**: High-quality font pairings (Cormorant Garamond, Fraunces, Syne) for an editorial look.
+- **Privacy First**: One person, one message. SHA-256 IP hashing for views and reactions. No social feeds.
+- **Ephemeral**: Optional self-destructing links.
+- **Guest Mode**: Create confessions instantly; claim them later by signing up.
+- **Interactive Reactions**: recipients can react with emojis with optimistic UI updates.
+- **Dynamic OG Images**: Automatically generated social previews for every confession.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React 19)
+- **API Layer**: [tRPC v11](https://trpc.io/)
+- **Authentication**: [Better Auth](https://better-auth.com/)
+- **Database**: [Drizzle ORM](https://orm.drizzle.team/) + [Neon Postgres](https://neon.tech/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **State Management**: [TanStack Query](https://tanstack.com/query)
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/yourusername/confession.love.git
+cd confession.love
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Environment Setup
+
+Create a `.env.local` file in the root directory and fill in the following:
+
+```env
+# Database
+DATABASE_URL=
+DATABASE_URL_UNPOOLED=
+
+# Better Auth
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+
+# OAuth (Optional)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+### 4. Database Setup
+
+```bash
+npm run db:push
+```
+
+### 5. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Themes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The platform includes a built-in theme engine in `lib/themes.ts`. You can easily add new themes by defining a background, text color, and particle type.
 
-## Learn More
+## 🛡️ License
 
-To learn more about Next.js, take a look at the following resources:
+Distributed under the MIT License. See `LICENSE` for more information.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🤝 Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## Deploy on Vercel
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Built with ❤️ by [Your Name]
+# Confess-in-Love
