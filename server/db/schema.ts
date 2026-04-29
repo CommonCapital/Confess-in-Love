@@ -10,7 +10,7 @@ export const reactionTypeEnum = pgEnum('reaction_type', [
 ])
 
 // Managed by better-auth — do not add extra columns here
-export const users = pgTable('users', {
+export const user = pgTable('users', {
   id:            text('id').primaryKey(),
   name:          text('name'),
   email:         text('email').notNull().unique(),
@@ -20,9 +20,9 @@ export const users = pgTable('users', {
   updatedAt:     timestamp('updated_at').defaultNow().notNull(),
 })
 
-export const sessions = pgTable('sessions', {
+export const session = pgTable('sessions', {
   id:          text('id').primaryKey(),
-  userId:      text('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  userId:      text('user_id').references(() => user.id, { onDelete: 'cascade' }),
   token:       text('token').notNull().unique(),
   expiresAt:   timestamp('expires_at').notNull(),
   ipAddress:   text('ip_address'),
@@ -31,19 +31,21 @@ export const sessions = pgTable('sessions', {
   updatedAt:   timestamp('updated_at').defaultNow().notNull(),
 })
 
-export const accounts = pgTable('accounts', {
+export const account = pgTable('accounts', {
   id:           text('id').primaryKey(),
-  userId:       text('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  userId:       text('user_id').references(() => user.id, { onDelete: 'cascade' }).notNull(),
   providerId:   text('provider_id').notNull(),
   accountId:    text('account_id').notNull(),
   accessToken:  text('access_token'),
   refreshToken: text('refresh_token'),
+  idToken:      text('id_token'),
   expiresAt:    timestamp('expires_at'),
+  password:     text('password'),
   createdAt:    timestamp('created_at').defaultNow().notNull(),
   updatedAt:    timestamp('updated_at').defaultNow().notNull(),
 })
 
-export const verifications = pgTable('verifications', {
+export const verification = pgTable('verifications', {
   id:         text('id').primaryKey(),
   identifier: text('identifier').notNull(),
   value:      text('value').notNull(),
@@ -55,7 +57,7 @@ export const verifications = pgTable('verifications', {
 export const confessions = pgTable('confessions', {
   id:               text('id').primaryKey(),
   slug:             text('slug').notNull().unique(),       // nanoid(10) short URL key
-  userId:           text('user_id').references(() => users.id, { onDelete: 'set null' }),
+  userId:           text('user_id').references(() => user.id, { onDelete: 'set null' }),
   guestToken:       text('guest_token'),                   // cookie token for anonymous authors
   message:          text('message').notNull(),
   senderName:       text('sender_name'),                   // optional "From: ..."
@@ -89,11 +91,20 @@ export const views = pgTable('views', {
 
 // Relations
 export const confessionsRelations = relations(confessions, ({ one, many }) => ({
-  author:    one(users, { fields: [confessions.userId], references: [users.id] }),
+  author:    one(user, { fields: [confessions.userId], references: [user.id] }),
   reactions: many(reactions),
   views:     many(views),
 }))
 
-export const usersRelations = relations(users, ({ many }) => ({
+export const userRelations = relations(user, ({ many }) => ({
   confessions: many(confessions),
 }))
+
+export const reactionsRelations = relations(reactions, ({ one }) => ({
+  confession: one(confessions, { fields: [reactions.confessionId], references: [confessions.id] }),
+}))
+
+export const viewsRelations = relations(views, ({ one }) => ({
+  confession: one(confessions, { fields: [views.confessionId], references: [confessions.id] }),
+}))
+

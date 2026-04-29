@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { nanoid } from 'nanoid'
 import { and, eq } from 'drizzle-orm'
-import { router, publicProcedure } from './_app'
+import { router, publicProcedure } from '../trpc'
 import { reactions } from '@/server/db/schema'
 import { hashIp } from '@/lib/utils'
 import { rateLimit } from '@/lib/rate-limit'
