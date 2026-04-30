@@ -3,7 +3,7 @@
   "description": "A beautiful, private, and ephemeral love confession platform.",
   "type": "module",
   "license": "MIT",
-  "author": "Confession.love Contributors",
+  "author": "Whisper Contributors",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

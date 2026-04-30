@@ -10,7 +10,7 @@ interface ConfessionCardProps {
   message: string
   senderName: string | null
   theme: Theme
-  fontFamily: string
+  fontFamily?: string
   animate?: boolean
 }
 
@@ -18,38 +18,27 @@ export default function ConfessionCard({
   message,
   senderName,
   theme,
-  fontFamily: fontOverride,
   animate = false,
 }: ConfessionCardProps) {
   const containerStyle = {
-    background: theme.background,
-    color: theme.textColor,
-    fontFamily: fontOverride === 'serif' ? 'var(--font-fraunces)' : 
-                fontOverride === 'mono' ? 'var(--font-space-mono)' : 
-                fontOverride === 'sans' ? 'var(--font-syne)' : 
-                fontOverride === 'elegant' ? 'var(--font-cormorant)' : theme.fontFamily,
+    background: theme.background.includes('var') ? undefined : theme.background,
+    color: theme.textColor.includes('var') ? undefined : theme.textColor,
+    fontFamily: 'var(--font-jakarta)',
   }
 
   return (
     <div 
-      className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-8 text-center sm:p-12 md:p-16 lg:p-24 ${
+      className={`relative flex h-full min-h-screen w-full flex-col items-center justify-center overflow-hidden p-8 text-center sm:p-12 md:p-16 lg:p-24 ${
+        theme.className || ''
+      } ${
         'texture' in theme && theme.texture === 'paper' ? 'texture-paper' : ''
       }`}
       style={containerStyle}
     >
-      {/* Texture Overlays */}
-      {'texture' in theme && theme.texture === 'paper' && (
-        <div className="absolute inset-0 z-0 opacity-40 pointer-events-none mix-blend-multiply" 
-             style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
+      {theme.particleType && (
+        <ParticleCanvas type={theme.particleType} count={20} />
       )}
-      
-      {theme.id === 'vaporwave' && (
-        <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" 
-             style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/skulls.png")' }} />
-      )}
-      {theme.particles && (
-        <ParticleCanvas type={theme.particles.type} count={theme.particles.count} />
-      )}
+
 
       <motion.div
         initial={animate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
@@ -58,18 +47,18 @@ export default function ConfessionCard({
         className="relative z-10 max-w-4xl"
       >
         <p 
-          className="text-xs font-black uppercase tracking-[0.3em] opacity-50 mb-12"
-          style={{ fontFamily: 'var(--font-syne)' }}
+          className="text-xs font-black uppercase tracking-[0.4em] text-white/40 mb-12"
         >
-          💌 A confession for you
+          💌 A whisper for you
         </p>
+
         
-        <h2 className="text-3xl font-medium leading-[1.4] sm:text-4xl md:text-5xl lg:text-6xl tracking-tight">
+        <h2 className="text-4xl font-black leading-[1.2] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white">
           {message || "Your message will appear here..."}
         </h2>
 
         {senderName && (
-          <p className="mt-12 text-xl font-medium opacity-70 italic sm:text-2xl">
+          <p className="mt-16 text-2xl font-medium text-white/70 italic sm:text-3xl tracking-wide">
             — {senderName}
           </p>
         )}
@@ -77,3 +66,4 @@ export default function ConfessionCard({
     </div>
   )
 }
+

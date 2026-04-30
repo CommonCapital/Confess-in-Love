@@ -20,16 +20,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : confession.message
 
     return {
-      title: 'A confession for you',
+      title: 'A whisper for you',
       description: preview,
       openGraph: {
-        title: 'A confession for you',
+        title: 'A whisper for you',
         description: preview,
         type: 'website',
       },
     }
   } catch {
-    return { title: 'Confession Not Found' }
+    return { title: 'Whisper Not Found' }
   }
 }
 
@@ -42,17 +42,21 @@ export default async function ConfessionViewPage({ params }: PageProps) {
     confession = await trpc.confession.getBySlug({ slug })
   } catch (err) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center p-4 bg-zinc-50 dark:bg-zinc-950 text-center">
-        <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-100">404</h1>
-        <p className="mt-4 text-zinc-500 dark:text-zinc-400 max-w-md">
-          This confession might have expired, been deleted, or never existed in the first place.
-        </p>
-        <Link href="/create" className="mt-8 px-6 py-2 bg-rose-600 text-white rounded-full font-medium hover:bg-rose-500 transition-all">
-          Write your own
-        </Link>
+      <div className="flex min-h-screen flex-col items-center justify-center p-8 text-center">
+        <h1 className="text-9xl font-black text-primary/20 tracking-tighter">404</h1>
+        <div className="max-w-md space-y-6 -mt-12 relative z-10">
+          <h2 className="text-3xl font-black text-white tracking-tight">Lost in the void</h2>
+          <p className="text-white/50 font-medium tracking-wide leading-relaxed">
+            This whisper might have expired, been deleted, or never existed in the first place.
+          </p>
+          <Link href="/create" className="inline-block px-10 py-4 bg-primary text-white rounded-pill font-black hover:scale-105 transition-all shadow-pulse tracking-wide">
+            Write your own
+          </Link>
+        </div>
       </div>
     )
   }
+
 
   const theme = getTheme(confession.theme)
   
@@ -65,21 +69,20 @@ export default async function ConfessionViewPage({ params }: PageProps) {
   }, [])
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-zinc-950">
+    <div className="relative flex min-h-screen flex-col">
       <ViewRecorder slug={slug} />
       
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex-1 flex items-center justify-center overflow-hidden">
         <ConfessionCard
           message={confession.message}
           senderName={confession.senderName}
           theme={theme}
-          fontFamily={confession.fontFamily}
           animate={true}
         />
       </div>
 
-      <div className="absolute bottom-0 w-full pb-8 sm:pb-12 pointer-events-none">
-        <div className="pointer-events-auto max-w-xl mx-auto">
+      <div className="absolute bottom-0 w-full pb-10 sm:pb-16 pointer-events-none">
+        <div className="pointer-events-auto max-w-2xl mx-auto px-6">
           <ReactionBar
             confessionId={confession.id}
             initialReactions={reactionCounts}
@@ -89,3 +92,4 @@ export default async function ConfessionViewPage({ params }: PageProps) {
     </div>
   )
 }
+

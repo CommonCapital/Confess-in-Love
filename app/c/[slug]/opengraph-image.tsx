@@ -39,8 +39,9 @@ export default async function OGImage({
       }}
     >
       <div style={{ fontSize: 28, color: theme.textColor, opacity: 0.6, marginBottom: 24, display: 'flex' }}>
-        💌 A confession for you
+        💌 A whisper for you
       </div>
+
       <div
         style={{
           fontSize:   42,

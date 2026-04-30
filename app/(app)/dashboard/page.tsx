@@ -9,18 +9,18 @@ export default async function DashboardPage() {
 
   if (confessions.length === 0) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-8 bg-zinc-50 dark:bg-zinc-950">
-        <div className="text-center space-y-6">
-          <div className="text-6xl">💌</div>
-          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">No confessions yet</h1>
-          <p className="text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
-            You haven't written any confessions yet. Why not start now?
+      <div className="flex min-h-screen items-center justify-center p-8">
+        <div className="text-center space-y-8">
+          <div className="text-8xl animate-bounce">💌</div>
+          <h1 className="text-4xl font-black text-white tracking-tight">No whispers yet</h1>
+          <p className="text-white/50 max-w-sm mx-auto font-medium tracking-wide leading-relaxed">
+            You haven't written any whispers yet. Why not start now?
           </p>
           <Link
             href="/create"
-            className="inline-block bg-rose-600 text-white font-bold px-8 py-3 rounded-full hover:bg-rose-500 transition-all shadow-lg shadow-rose-500/20"
+            className="inline-block bg-primary text-white font-black px-10 py-4 rounded-pill hover:scale-105 transition-all shadow-pulse hover:shadow-pulseMedium tracking-wide"
           >
-            Write your first confession
+            Write your first whisper
           </Link>
         </div>
       </div>
@@ -28,22 +28,23 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 p-6 sm:p-8 md:p-12">
-      <div className="max-w-6xl mx-auto space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div className="min-h-screen p-6 sm:p-10 md:p-16">
+      <div className="max-w-6xl mx-auto space-y-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/5 pb-10">
           <div>
-            <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">My Confessions</h1>
-            <p className="mt-2 text-zinc-500 dark:text-zinc-400">Tracking your messages of love</p>
+            <h1 className="text-5xl font-black text-white tracking-tight">My Whispers</h1>
+            <p className="mt-4 text-white/40 font-medium tracking-widest uppercase text-sm">Tracking your messages of love</p>
           </div>
           <Link
             href="/create"
-            className="bg-rose-600 text-white font-bold px-6 py-2 rounded-full hover:bg-rose-500 transition-all"
+            className="bg-primary text-white font-black px-8 py-3 rounded-pill hover:scale-105 transition-all shadow-pulse tracking-wide"
           >
-            + New Confession
+            + New Whisper
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {confessions.map((c: any) => {
             const theme = getTheme(c.theme)
             const reactionCounts = c.reactions.reduce((acc: Record<string, number>, r: { type: string }) => {
@@ -58,39 +59,42 @@ export default async function DashboardPage() {
             return (
               <div
                 key={c.id}
-                className="group flex flex-col bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className={`group flex flex-col bg-surface/50 backdrop-blur-xl rounded-organic-lg overflow-hidden border border-white/10 shadow-sm hover:shadow-pulseMedium hover:-translate-y-2 transition-all duration-500`}
               >
-                <div className="h-32 p-4" style={{ background: theme.background }}>
+                <div 
+                  className={`h-40 p-6 flex items-center justify-center text-center ${theme.className || ''}`}
+                  style={{ background: theme.background.includes('var') ? undefined : theme.background }}
+                >
                   <p 
-                    className="text-sm line-clamp-3 font-medium"
-                    style={{ color: theme.textColor }}
+                    className="text-lg line-clamp-3 font-black tracking-tight"
+                    style={{ color: theme.textColor.includes('var') ? undefined : theme.textColor }}
                   >
                     "{c.message}"
                   </p>
                 </div>
                 
-                <div className="flex-1 p-6 space-y-4">
+                <div className="flex-1 p-8 space-y-6 bg-white/5">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-zinc-500 dark:text-zinc-400">
+                    <span className="text-white/40 font-bold uppercase tracking-widest">
                       {new Date(c.createdAt).toLocaleDateString()}
                     </span>
-                    <span className="bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-xs font-bold text-zinc-600 dark:text-zinc-400">
+                    <span className="bg-white/10 px-3 py-1 rounded-pill text-xs font-black text-primary uppercase tracking-widest">
                       {c.viewCount} views
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-3">
                     {Object.entries(reactionCounts).map(([type, count]) => (
-                      <span key={type} className="text-xs bg-zinc-50 dark:bg-zinc-800 px-2 py-1 rounded-full border border-zinc-200 dark:border-zinc-700">
+                      <span key={type} className="text-sm bg-white/5 px-3 py-1 rounded-pill border border-white/10 font-black text-white/70">
                         {emojiMap[type] || type} {count as React.ReactNode}
                       </span>
                     ))}
                     {Object.keys(reactionCounts).length === 0 && (
-                      <span className="text-xs text-zinc-400 italic">No reactions yet</span>
+                      <span className="text-xs text-white/30 font-medium tracking-wide italic">No reactions yet</span>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
+                  <div className="pt-6 border-t border-white/5">
                     <DashboardActions confessionId={c.id} slug={c.slug} />
                   </div>
                 </div>
@@ -102,3 +106,4 @@ export default async function DashboardPage() {
     </div>
   )
 }
+

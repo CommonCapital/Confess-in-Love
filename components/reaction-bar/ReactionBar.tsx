@@ -58,7 +58,7 @@ export default function ReactionBar({
   }
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 mt-12 mb-8 px-4">
+    <div className="flex flex-wrap justify-center gap-6 mt-16 mb-12 px-6">
       {REACTION_TYPES.map(({ type, emoji }) => {
         const count = counts.get(type) || 0
         const isActive = userReaction === type
@@ -67,23 +67,23 @@ export default function ReactionBar({
           <button
             key={type}
             onClick={() => handleReaction(type)}
-            className={`group relative flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md transition-all active:scale-95 ${
+            className={`group relative flex items-center gap-3 px-6 py-3 rounded-pill backdrop-blur-xl transition-all active:scale-95 ${
               isActive 
-                ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/20 scale-110' 
-                : 'bg-white/10 text-zinc-900 dark:text-white border border-white/20 hover:bg-white/20'
+                ? 'bg-primary text-white shadow-pulse scale-110' 
+                : 'bg-white/5 text-white border border-white/10 hover:bg-white/15'
             }`}
           >
-            <span className="text-xl sm:text-2xl group-hover:animate-bounce">{emoji}</span>
+            <span className="text-2xl sm:text-3xl transition-transform group-hover:scale-125">{emoji}</span>
             {count > 0 && (
-              <span className={`text-sm font-bold ${isActive ? 'text-white' : 'opacity-70'}`}>
+              <span className={`text-lg font-black tracking-wide ${isActive ? 'text-white' : 'text-white/50'}`}>
                 {count}
               </span>
             )}
             
             {isActive && (
-              <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+              <span className="absolute -top-1 -right-1 flex h-4 w-4">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-40 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-primary"></span>
               </span>
             )}
           </button>
@@ -92,3 +92,4 @@ export default function ReactionBar({
     </div>
   )
 }
+

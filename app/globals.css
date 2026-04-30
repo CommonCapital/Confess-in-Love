@@ -1,55 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: 335 47% 58%; /* Rose Default */
+  --secondary: 35 83% 54%; /* Golden Hour */
+  --background: 335 47% 10%; 
+  --surface: 335 47% 15%;
+  --glow: 212, 83, 126;
+  --foreground: 335 47% 95%;
 }
 
+.theme-rose { --primary: 335 47% 58%; --secondary: 35 83% 54%; --background: 335 47% 10%; --surface: 335 47% 15%; --glow: 212, 83, 126; }
+.theme-gold { --primary: 45 83% 54%; --secondary: 340 60% 58%; --background: 45 47% 10%; --surface: 45 47% 15%; --glow: 239, 159, 39; }
+.theme-burgundy { --primary: 350 83% 40%; --secondary: 43 64% 52%; --background: 350 47% 10%; --surface: 350 47% 15%; --glow: 212, 175, 55; }
+.theme-emerald { --primary: 150 83% 40%; --secondary: 45 83% 54%; --background: 150 47% 10%; --surface: 150 47% 15%; --glow: 52, 211, 153; }
+.theme-ocean { --primary: 210 83% 40%; --secondary: 180 83% 54%; --background: 210 47% 10%; --surface: 210 47% 15%; --glow: 59, 130, 246; }
+.theme-lavender { --primary: 270 83% 60%; --secondary: 300 83% 54%; --background: 270 47% 10%; --surface: 270 47% 15%; --glow: 167, 139, 250; }
+.theme-midnight { --primary: 300 100% 50%; --secondary: 180 100% 50%; --background: 240 47% 5%; --surface: 240 47% 10%; --glow: 236, 72, 153; }
+.theme-sunset { --primary: 20 100% 50%; --secondary: 350 100% 50%; --background: 20 47% 10%; --surface: 20 47% 15%; --glow: 249, 115, 22; }
+.theme-matcha { --primary: 80 60% 50%; --secondary: 45 83% 54%; --background: 80 47% 10%; --surface: 80 47% 15%; --glow: 132, 204, 22; }
+.theme-ruby { --primary: 0 100% 50%; --secondary: 45 83% 54%; --background: 0 47% 10%; --surface: 0 47% 15%; --glow: 239, 68, 68; }
+.theme-sapphire { --primary: 230 100% 50%; --secondary: 190 100% 50%; --background: 230 47% 10%; --surface: 230 47% 15%; --glow: 37, 99, 235; }
+.theme-champagne { --primary: 40 100% 50%; --secondary: 20 100% 50%; --background: 40 47% 10%; --surface: 40 47% 15%; --glow: 251, 191, 36; }
+.theme-mint { --primary: 160 100% 50%; --secondary: 190 100% 50%; --background: 160 47% 10%; --surface: 160 47% 15%; --glow: 52, 211, 153; }
+.theme-solar { --primary: 40 100% 50%; --secondary: 10 100% 50%; --background: 40 47% 10%; --surface: 40 47% 15%; --glow: 252, 211, 77; }
+.theme-indigo { --primary: 260 100% 50%; --secondary: 300 100% 50%; --background: 260 47% 10%; --surface: 260 47% 15%; --glow: 124, 58, 237; }
+.theme-peach { --primary: 15 100% 50%; --secondary: 350 100% 50%; --background: 15 47% 10%; --surface: 15 47% 15%; --glow: 251, 146, 60; }
+.theme-arctic { --primary: 190 100% 50%; --secondary: 210 100% 50%; --background: 190 47% 10%; --surface: 190 47% 15%; --glow: 34, 211, 238; }
+.theme-autumn { --primary: 30 100% 50%; --secondary: 0 100% 50%; --background: 30 47% 10%; --surface: 30 47% 15%; --glow: 217, 119, 6; }
+.theme-violet { --primary: 280 100% 50%; --secondary: 320 100% 50%; --background: 280 47% 10%; --surface: 280 47% 15%; --glow: 139, 92, 246; }
+.theme-desert { --primary: 35 100% 50%; --secondary: 20 100% 50%; --background: 35 47% 10%; --surface: 35 47% 15%; --glow: 217, 119, 6; }
+.theme-storm { --primary: 200 100% 50%; --secondary: 240 100% 50%; --background: 200 47% 10%; --surface: 200 47% 15%; --glow: 14, 165, 233; }
+.theme-lime { --primary: 90 100% 50%; --secondary: 60 100% 50%; --background: 90 47% 10%; --surface: 90 47% 15%; --glow: 101, 163, 13; }
+.theme-cyber { --primary: 180 100% 50%; --secondary: 300 100% 50%; --background: 180 47% 5%; --surface: 180 47% 10%; --glow: 6, 182, 212; }
+.theme-mono { --primary: 0 0% 100%; --secondary: 0 0% 50%; --background: 0 0% 5%; --surface: 0 0% 10%; --glow: 255, 255, 255; }
+
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-primary: hsl(var(--primary));
+  --color-primary-10: hsla(var(--primary), 0.1);
+  --color-primary-20: hsla(var(--primary), 0.2);
+  --color-primary-30: hsla(var(--primary), 0.3);
+  --color-primary-40: hsla(var(--primary), 0.4);
+  --color-primary-50: hsla(var(--primary), 0.5);
+  --color-secondary: hsl(var(--secondary));
+  --color-surface: hsl(var(--surface));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --radius-brutalist: 2px;
+  --radius-organic: 24px;
+  --radius-organic-lg: 32px;
+  --radius-pill: 9999px;
+
+  --shadow-pulse: 0 4px 20px rgba(var(--glow), 0.3);
+  --shadow-pulseMedium: 0 8px 32px rgba(var(--glow), 0.4);
+  --shadow-pulseStrong: 0 12px 48px rgba(var(--glow), 0.8);
+
+  --font-jakarta: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.05;
-    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  * {
+    border-color: var(--color-primary-20);
   }
 }
 
-.texture-paper {
-  position: relative;
-}
-
-.texture-paper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.1;
-  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
-  mix-blend-mode: multiply;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .aura-bg {
+    background-color: hsl(var(--background));
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(var(--glow), 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(var(--glow), 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(var(--glow), 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(var(--glow), 0.15) 0px, transparent 50%);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta);
 }
+

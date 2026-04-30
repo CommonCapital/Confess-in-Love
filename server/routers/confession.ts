@@ -14,7 +14,7 @@ export const confessionRouter = router({
       message:          z.string().min(10).max(1000),
       senderName:       z.string().max(50).optional(),
       theme:            z.string(),
-      fontFamily:       z.string(),
+      fontFamily:       z.string().optional(),
       backgroundConfig: z.string().optional(),
       guestToken:       z.string().optional(),
       expiresAt:        z.date().optional(),
@@ -39,10 +39,11 @@ export const confessionRouter = router({
           message:          input.message,
           senderName:       input.senderName ?? null,
           theme:            input.theme,
-          fontFamily:       input.fontFamily,
+          fontFamily:       input.fontFamily ?? 'jakarta',
           backgroundConfig: input.backgroundConfig ?? null,
           expiresAt:        input.expiresAt ?? null,
         })
+
         .returning()
       return confession
     }),

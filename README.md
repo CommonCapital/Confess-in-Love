@@ -1,28 +1,30 @@
-# 💌 Confession.love
+# 💌 Whisper
 
-A beautiful, private, and ephemeral love confession platform. Write heartfelt messages, dress them in animated themes, and share them as private links.
+A beautiful, private, and ephemeral love confession platform. Write heartfelt messages, dress them in atmospheric themes, and share them as private links.
 
-![Confession Preview](https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1200&h=400)
+**Live Demo:** [https://confess-in-love-bjh17g7am-nursans-projects.vercel.app](https://confess-in-love-bjh17g7am-nursans-projects.vercel.app)
+
+![Whisper Logo](/logo-4.png)
+
 
 ## ✨ Features
 
-- **Beautiful Themes**: Choose from 8 curated themes with Canvas-based particle effects (petals, stars, sparkles, etc.).
-- **Premium Typography**: High-quality font pairings (Cormorant Garamond, Fraunces, Syne) for an editorial look.
+- **Atmospheric & Organic Design**: Moving away from flat interfaces toward a deeply human, premium aesthetic with glowing backgrounds and fluid geometry.
+- **Aura Theme Engine**: Custom radial gradients that create a "living" interface with depth and light.
+- **Premium Typography**: Built with **Plus Jakarta Sans** for a modern, luxury brand feel.
 - **Privacy First**: One person, one message. SHA-256 IP hashing for views and reactions. No social feeds.
 - **Ephemeral**: Optional self-destructing links.
 - **Guest Mode**: Create confessions instantly; claim them later by signing up.
-- **Interactive Reactions**: recipients can react with emojis with optimistic UI updates.
-- **Dynamic OG Images**: Automatically generated social previews for every confession.
+- **Interactive Reactions**: Recipients can react with emojis with optimistic UI updates.
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React 19)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, React 19)
 - **API Layer**: [tRPC v11](https://trpc.io/)
 - **Authentication**: [Better Auth](https://better-auth.com/)
 - **Database**: [Drizzle ORM](https://orm.drizzle.team/) + [Neon Postgres](https://neon.tech/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **State Management**: [TanStack Query](https://tanstack.com/query)
 
 ## 🚀 Getting Started
 
@@ -30,7 +32,7 @@ A beautiful, private, and ephemeral love confession platform. Write heartfelt me
 
 ```bash
 git clone https://github.com/CommonCapital/Confess-in-Love.git
-cd confession.love
+cd Confess-in-Love
 ```
 
 ### 2. Install dependencies
@@ -52,11 +54,9 @@ DATABASE_URL_UNPOOLED=
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=http://localhost:3000
 
-# OAuth (Optional)
+# OAuth
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
-GITHUB_CLIENT_ID=
-GITHUB_CLIENT_SECRET=
 
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -76,17 +76,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-## 🎨 Themes
-
-The platform includes a built-in theme engine in `lib/themes.ts`. You can easily add new themes by defining a background, text color, and particle type.
-
 ## 🛡️ License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! This is an open-source project, and we value your feedback and features.
 
 1. Fork the Project
 2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
@@ -95,5 +91,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 5. Open a Pull Request
 
 ---
-Built with ❤️ by [Your Name]
-# Confess-in-Love
+Built with ❤️ by [Whisper Contributors]
+
+

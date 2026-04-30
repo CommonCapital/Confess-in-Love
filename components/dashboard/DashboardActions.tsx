@@ -27,20 +27,21 @@ export default function DashboardActions({ confessionId, slug }: { confessionId:
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-3">
       <button
         onClick={handleCopy}
-        className="flex-1 text-sm font-bold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 py-2 rounded-lg hover:opacity-90 transition-all"
+        className="flex-1 text-sm font-black bg-primary text-white py-3 rounded-pill hover:scale-105 transition-all shadow-pulse hover:shadow-pulseMedium active:scale-95 tracking-wide"
       >
         Copy Link
       </button>
       <button
         onClick={handleDelete}
         disabled={deleteMutation.isPending}
-        className="px-4 text-sm font-bold bg-zinc-100 dark:bg-zinc-800 text-rose-600 dark:text-rose-400 py-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-all"
+        className="px-6 text-sm font-black bg-white/5 text-primary/80 border border-primary/20 py-3 rounded-pill hover:bg-white/10 transition-all active:scale-95 tracking-wide"
       >
         {deleteMutation.isPending ? '...' : 'Delete'}
       </button>
     </div>
   )
 }
+
