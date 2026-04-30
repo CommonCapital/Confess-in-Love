@@ -45,8 +45,8 @@ export default async function ConfessionViewPage({ params }: PageProps) {
       <div className="flex min-h-screen flex-col items-center justify-center p-8 text-center">
         <h1 className="text-9xl font-black text-primary/20 tracking-tighter">404</h1>
         <div className="max-w-md space-y-6 -mt-12 relative z-10">
-          <h2 className="text-3xl font-black text-white tracking-tight">Lost in the void</h2>
-          <p className="text-white/50 font-medium tracking-wide leading-relaxed">
+          <h2 className="text-3xl font-black text-foreground tracking-tight">Lost in the void</h2>
+          <p className="text-foreground/50 font-medium tracking-wide leading-relaxed">
             This whisper might have expired, been deleted, or never existed in the first place.
           </p>
           <Link href="/create" className="inline-block px-10 py-4 bg-primary text-white rounded-pill font-black hover:scale-105 transition-all shadow-pulse tracking-wide">
@@ -77,8 +77,10 @@ export default async function ConfessionViewPage({ params }: PageProps) {
           message={confession.message}
           senderName={confession.senderName}
           theme={theme}
+          fontFamily={confession.fontFamily}
           animate={true}
         />
+
       </div>
 
       <div className="absolute bottom-0 w-full pb-10 sm:pb-16 pointer-events-none">

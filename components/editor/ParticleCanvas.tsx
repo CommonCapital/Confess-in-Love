@@ -7,7 +7,9 @@ type ParticleType = 'petals' | 'stars' | 'sparkles'
 interface ParticleCanvasProps {
   type: ParticleType
   count: number
+  isLight?: boolean
 }
+
 
 interface Particle {
   x: number
@@ -20,7 +22,7 @@ interface Particle {
   opacity: number
 }
 
-export default function ParticleCanvas({ type, count }: ParticleCanvasProps) {
+export default function ParticleCanvas({ type, count, isLight }: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function ParticleCanvas({ type, count }: ParticleCanvasProps) {
       ctx.moveTo(0, 0)
       ctx.bezierCurveTo(-p.size, -p.size, -p.size, p.size, 0, p.size)
       ctx.bezierCurveTo(p.size, p.size, p.size, -p.size, 0, 0)
-      ctx.fillStyle = `rgba(255, 182, 193, ${p.opacity})`
+      ctx.fillStyle = isLight ? `rgba(255, 105, 180, ${p.opacity * 0.4})` : `rgba(255, 182, 193, ${p.opacity})`
       ctx.fill()
       ctx.restore()
     }
@@ -73,9 +75,11 @@ export default function ParticleCanvas({ type, count }: ParticleCanvasProps) {
       ctx.translate(p.x, p.y)
       ctx.beginPath()
       ctx.arc(0, 0, p.size / 4, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`
-      ctx.shadowBlur = 10
-      ctx.shadowColor = 'white'
+      ctx.fillStyle = isLight ? `rgba(0, 0, 0, ${p.opacity * 0.2})` : `rgba(255, 255, 255, ${p.opacity})`
+      if (!isLight) {
+        ctx.shadowBlur = 10
+        ctx.shadowColor = 'white'
+      }
       ctx.fill()
       ctx.restore()
     }
@@ -90,7 +94,7 @@ export default function ParticleCanvas({ type, count }: ParticleCanvasProps) {
         ctx.lineTo(p.size / 4, 0)
         ctx.rotate(Math.PI / 2)
       }
-      ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`
+      ctx.fillStyle = isLight ? `rgba(0, 0, 0, ${p.opacity * 0.2})` : `rgba(255, 255, 255, ${p.opacity})`
       ctx.fill()
       ctx.restore()
     }
@@ -123,7 +127,8 @@ export default function ParticleCanvas({ type, count }: ParticleCanvasProps) {
       window.removeEventListener('resize', resize)
       cancelAnimationFrame(animationFrameId)
     }
-  }, [type, count])
+  }, [type, count, isLight])
+
 
   return (
     <canvas

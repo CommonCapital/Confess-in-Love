@@ -30,10 +30,10 @@ export default async function DashboardPage() {
   return (
     <div className="min-h-screen p-6 sm:p-10 md:p-16">
       <div className="max-w-6xl mx-auto space-y-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/5 pb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-foreground/5 pb-10">
           <div>
-            <h1 className="text-5xl font-black text-white tracking-tight">My Whispers</h1>
-            <p className="mt-4 text-white/40 font-medium tracking-widest uppercase text-sm">Tracking your messages of love</p>
+            <h1 className="text-5xl font-black text-foreground tracking-tight">My Whispers</h1>
+            <p className="mt-4 text-foreground/40 font-medium tracking-widest uppercase text-sm">Tracking your messages of love</p>
           </div>
           <Link
             href="/create"
@@ -59,8 +59,9 @@ export default async function DashboardPage() {
             return (
               <div
                 key={c.id}
-                className={`group flex flex-col bg-surface/50 backdrop-blur-xl rounded-organic-lg overflow-hidden border border-white/10 shadow-sm hover:shadow-pulseMedium hover:-translate-y-2 transition-all duration-500`}
+                className={`group flex flex-col bg-surface/50 backdrop-blur-xl rounded-organic-lg overflow-hidden border border-foreground/10 shadow-xl shadow-foreground/[0.02] hover:shadow-pulseMedium hover:-translate-y-2 transition-all duration-500`}
               >
+
                 <div 
                   className={`h-40 p-6 flex items-center justify-center text-center ${theme.className || ''}`}
                   style={{ background: theme.background.includes('var') ? undefined : theme.background }}
@@ -73,32 +74,33 @@ export default async function DashboardPage() {
                   </p>
                 </div>
                 
-                <div className="flex-1 p-8 space-y-6 bg-white/5">
+                <div className="flex-1 p-8 space-y-6 bg-foreground/5">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-white/40 font-bold uppercase tracking-widest">
+                    <span className="text-foreground/40 font-bold uppercase tracking-widest">
                       {new Date(c.createdAt).toLocaleDateString()}
                     </span>
-                    <span className="bg-white/10 px-3 py-1 rounded-pill text-xs font-black text-primary uppercase tracking-widest">
+                    <span className="bg-foreground/10 px-3 py-1 rounded-pill text-xs font-black text-primary uppercase tracking-widest">
                       {c.viewCount} views
                     </span>
                   </div>
 
                   <div className="flex flex-wrap gap-3">
                     {Object.entries(reactionCounts).map(([type, count]) => (
-                      <span key={type} className="text-sm bg-white/5 px-3 py-1 rounded-pill border border-white/10 font-black text-white/70">
+                      <span key={type} className="text-sm bg-foreground/5 px-3 py-1 rounded-pill border border-foreground/10 font-black text-foreground/70">
                         {emojiMap[type] || type} {count as React.ReactNode}
                       </span>
                     ))}
                     {Object.keys(reactionCounts).length === 0 && (
-                      <span className="text-xs text-white/30 font-medium tracking-wide italic">No reactions yet</span>
+                      <span className="text-xs text-foreground/30 font-medium tracking-wide italic">No reactions yet</span>
                     )}
                   </div>
 
-                  <div className="pt-6 border-t border-white/5">
+                  <div className="pt-6 border-t border-foreground/5">
                     <DashboardActions confessionId={c.id} slug={c.slug} />
                   </div>
                 </div>
               </div>
+
             )
           })}
         </div>

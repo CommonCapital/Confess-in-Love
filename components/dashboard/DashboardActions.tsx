@@ -21,10 +21,11 @@ export default function DashboardActions({ confessionId, slug }: { confessionId:
   }
 
   const handleDelete = () => {
-    if (confirm('Are you sure you want to delete this confession? This cannot be undone.')) {
+    if (confirm('Are you sure you want to delete this whisper? This cannot be undone.')) {
       deleteMutation.mutate({ id: confessionId })
     }
   }
+
 
   return (
     <div className="flex gap-3">

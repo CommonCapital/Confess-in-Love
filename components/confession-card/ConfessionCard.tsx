@@ -8,23 +8,33 @@ const ParticleCanvas = dynamic(() => import('../editor/ParticleCanvas'), { ssr: 
 
 interface ConfessionCardProps {
   message: string
-  senderName: string | null
+  senderName?: string | null
   theme: Theme
-  fontFamily?: string
   animate?: boolean
+  fontFamily?: string
 }
 
 export default function ConfessionCard({
   message,
   senderName,
   theme,
-  animate = false,
+  animate = true,
+  fontFamily,
 }: ConfessionCardProps) {
   const containerStyle = {
     background: theme.background.includes('var') ? undefined : theme.background,
     color: theme.textColor.includes('var') ? undefined : theme.textColor,
     fontFamily: 'var(--font-jakarta)',
   }
+
+  const messageFont = (() => {
+    if (fontFamily === 'sans') return 'var(--font-jakarta)'
+    if (fontFamily === 'playfair') return 'var(--font-serif-playfair)'
+    if (fontFamily === 'garamond') return 'var(--font-serif-garamond)'
+    if (fontFamily === 'lora') return 'var(--font-serif-lora)'
+    return 'var(--font-serif-instrument)'
+  })()
+
 
   return (
     <div 
@@ -36,8 +46,9 @@ export default function ConfessionCard({
       style={containerStyle}
     >
       {theme.particleType && (
-        <ParticleCanvas type={theme.particleType} count={20} />
+        <ParticleCanvas type={theme.particleType} count={20} isLight={theme.isLight} />
       )}
+
 
 
       <motion.div
@@ -47,18 +58,24 @@ export default function ConfessionCard({
         className="relative z-10 max-w-4xl"
       >
         <p 
-          className="text-xs font-black uppercase tracking-[0.4em] text-white/40 mb-12"
+          className={`text-xs font-black uppercase tracking-[0.4em] mb-12 ${theme.isLight ? 'text-black/30' : 'text-white/40'}`}
         >
           💌 A whisper for you
         </p>
 
+
         
-        <h2 className="text-4xl font-black leading-[1.2] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white">
+        <h2 
+          className={`text-4xl font-normal leading-[1.2] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight ${theme.isLight ? 'text-black/80' : 'text-white/90'}`}
+          style={{ fontFamily: messageFont }}
+        >
           {message || "Your message will appear here..."}
         </h2>
 
+
+
         {senderName && (
-          <p className="mt-16 text-2xl font-medium text-white/70 italic sm:text-3xl tracking-wide">
+          <p className={`mt-16 text-2xl font-medium italic sm:text-3xl tracking-wide ${theme.isLight ? 'text-black/60' : 'text-white/70'}`}>
             — {senderName}
           </p>
         )}
@@ -66,4 +83,3 @@ export default function ConfessionCard({
     </div>
   )
 }
-
