@@ -91,6 +91,6 @@ Contributions are welcome! This is an open-source project, and we value your fee
 5. Open a Pull Request
 
 ---
-Built with ❤️ by [Whisper Contributors]
+Built with ❤️ by Nursan Omarov
 
 
