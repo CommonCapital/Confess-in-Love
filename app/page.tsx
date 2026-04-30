@@ -5,8 +5,9 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
       <div className="max-w-3xl space-y-12">
         <div className="flex justify-center">
-          <img src="/logo-4.png" alt="Whisper Logo" className="h-20 w-auto mb-8 animate-pulse" />
+          <img src="/logo-4.png" alt="Whisper Logo" className="h-20 w-auto mb-8 animate-pulse invert-on-light" />
         </div>
+
         <div className="space-y-6">
 
           <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-foreground leading-tight">

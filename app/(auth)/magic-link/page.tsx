@@ -26,25 +26,25 @@ export default function MagicLinkPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-4">
-      <div className="w-full max-w-md space-y-8 bg-white dark:bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Magic Link</h1>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400">Sign in without a password</p>
+    <div className="flex min-h-screen items-center justify-center p-6">
+      <div className="w-full max-w-md space-y-10 bg-surface/50 backdrop-blur-3xl p-8 sm:p-12 rounded-organic-lg shadow-pulseStrong border border-foreground/10">
+        <div className="text-center space-y-3">
+          <h1 className="text-4xl font-black tracking-tight text-foreground">Magic Link</h1>
+          <p className="text-foreground/40 font-medium tracking-wide">Sign in without a password</p>
         </div>
 
         {sent ? (
-          <div className="mt-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 p-4 text-center text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+          <div className="rounded-organic bg-emerald-500/10 p-6 text-center text-emerald-500 border border-emerald-500/20 font-black tracking-wide">
             Check your email for the magic link!
           </div>
         ) : (
-          <form onSubmit={handleMagicLink} className="mt-8 space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Email Address</label>
+          <form onSubmit={handleMagicLink} className="space-y-6">
+            <div className="space-y-2">
+              <label className="text-xs font-black text-foreground/70 uppercase tracking-widest px-1">Email Address</label>
               <input
                 type="email"
                 required
-                className="mt-1 block w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 shadow-sm focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500"
+                className="w-full rounded-pill border border-foreground/10 bg-foreground/5 px-5 py-3 text-foreground placeholder:text-foreground/20 focus:ring-2 focus:ring-primary/50 focus:outline-none transition-all font-medium"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -53,7 +53,7 @@ export default function MagicLinkPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-rose-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50"
+              className="w-full rounded-pill bg-primary py-4 text-lg font-black text-white shadow-pulse hover:shadow-pulseMedium transition-all active:scale-95 tracking-wide disabled:opacity-50"
             >
               {loading ? 'Sending...' : 'Send Magic Link'}
             </button>
@@ -61,5 +61,6 @@ export default function MagicLinkPage() {
         )}
       </div>
     </div>
+
   )
 }

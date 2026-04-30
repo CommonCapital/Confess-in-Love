@@ -101,3 +101,24 @@
 }
 
 
+@layer utilities {
+  .invert-on-light {
+    filter: brightness(1) invert(0);
+    transition: filter 0.7s ease;
+  }
+
+  .theme-classic .invert-on-light,
+  .theme-silk .invert-on-light,
+  .theme-cream .invert-on-light,
+  .theme-mint-light .invert-on-light,
+  .theme-sky .invert-on-light,
+  .theme-rose-light .invert-on-light,
+  .theme-lavender-light .invert-on-light,
+  .theme-lemon .invert-on-light,
+  .theme-peach-light .invert-on-light,
+  .theme-pearl .invert-on-light,
+  .theme-sage .invert-on-light,
+  .theme-sand .invert-on-light {
+    filter: brightness(0) invert(0);
+  }
+}
